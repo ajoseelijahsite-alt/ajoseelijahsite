@@ -161,6 +161,14 @@ export const ContactSection = z.object({
   successMessage: z.string().max(300),
 });
 
+export const PackagesTeaserSection = z.object({
+  ...base,
+  type: z.literal("packages"),
+  title: z.string().max(160),
+  intro: z.string().max(400),
+  cta: LinkSchema,
+});
+
 export const HomeSectionSchema = z.discriminatedUnion("type", [
   HeroSection,
   StatsSection,
@@ -168,6 +176,7 @@ export const HomeSectionSchema = z.discriminatedUnion("type", [
   AboutSection,
   ContrastSection,
   ServicesSection,
+  PackagesTeaserSection,
   MarqueeSection,
   BookSection,
   ReasonsSection,
@@ -243,13 +252,117 @@ export const BookPageSchema = z.object({
   }),
 });
 
+export const AccentSchema = z.enum(["spectrum", "blue", "red", "yellow", "green"]);
+
+export const PackageSchema = z.object({
+  id: z.string().min(1).max(40),
+  slug: z
+    .string()
+    .min(1)
+    .max(60)
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only (e.g. make-more-money)."),
+  enabled: z.boolean(),
+  code: z.string().max(6),
+  icon: z.string().max(40),
+  accent: AccentSchema,
+  badge: z.string().max(60),
+  title: z.string().min(1).max(100),
+  subtitle: z.string().max(240),
+  summary: z.string().max(500),
+  price: z.string().max(30),
+  oldPrice: z.string().max(30),
+  priceNote: z.string().max(80),
+  highlights: z.array(z.string().max(200)).max(10),
+  chips: z.array(z.string().max(40)).max(6),
+  image: ImageSchema,
+  imageStyle: z.enum(["photo", "product"]),
+  cta: z.object({
+    label: z.string().max(40),
+    kind: z.enum(["whatsapp", "link"]),
+    href: z.string().max(500),
+    message: z.string().max(300),
+  }),
+  detailPage: z.boolean(),
+  moreLink: LinkSchema,
+  audience: z.string().max(400),
+  tiersTitle: z.string().max(120),
+  tiers: z
+    .array(
+      z.object({
+        label: z.string().max(60),
+        price: z.string().max(30),
+        note: z.string().max(120),
+        highlight: z.boolean(),
+        perks: z.array(z.string().max(200)).max(8),
+      }),
+    )
+    .max(4),
+  tiersNote: z.string().max(300),
+  faqs: z.array(z.object({ question: z.string().max(200), answer: z.string().max(800) })).max(12),
+  disclaimer: z.string().max(400),
+  showUpsells: z.boolean(),
+});
+
+export const PackagesPageSchema = z.object({
+  seo: z.object({ title: z.string().max(120), description: z.string().max(300) }),
+  hero: z.object({ eyebrow: z.string().max(80), title: z.string().max(160), intro: z.string().max(400) }),
+  items: z
+    .array(PackageSchema)
+    .max(20)
+    .superRefine((items, ctx) => {
+      const seen = new Map<string, number>();
+      items.forEach((p, i) => {
+        if (seen.has(p.slug)) {
+          ctx.addIssue({ code: "custom", path: [i, "slug"], message: `Two packages use the page address "${p.slug}". Each needs its own.` });
+        }
+        seen.set(p.slug, i);
+      });
+      const ids = new Set<string>();
+      items.forEach((p, i) => {
+        if (ids.has(p.id)) ctx.addIssue({ code: "custom", path: [i, "id"], message: "Duplicate package id." });
+        ids.add(p.id);
+      });
+    }),
+  addOns: z.object({
+    enabled: z.boolean(),
+    title: z.string().max(160),
+    intro: z.string().max(500),
+    ctaLabel: z.string().max(40),
+    message: z.string().max(300),
+    items: z
+      .array(z.object({ icon: z.string().max(40), title: z.string().max(80), description: z.string().max(300), audience: z.string().max(200) }))
+      .max(8),
+  }),
+  masterclass: z.object({
+    enabled: z.boolean(),
+    title: z.string().max(160),
+    intro: z.string().max(500),
+    ctaLabel: z.string().max(40),
+    message: z.string().max(300),
+    tiers: z
+      .array(
+        z.object({
+          name: z.string().max(80),
+          level: z.string().max(40),
+          price: z.string().max(30),
+          duration: z.string().max(80),
+          highlight: z.boolean(),
+          features: z.array(z.string().max(200)).max(10),
+        }),
+      )
+      .max(4),
+  }),
+  closing: z.object({ title: z.string().max(160), text: z.string().max(400) }),
+});
+
 export const SiteContentSchema = z.object({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.literal(2),
   updatedAt: z.string(),
   updatedBy: z.string(),
   settings: SettingsSchema,
   home: z.object({ sections: z.array(HomeSectionSchema).max(30) }),
   book: BookPageSchema,
+  packages: PackagesPageSchema,
 });
 
 export type Link = z.infer<typeof LinkSchema>;
@@ -259,4 +372,7 @@ export type HomeSectionType = HomeSection["type"];
 export type SectionOf<T extends HomeSectionType> = Extract<HomeSection, { type: T }>;
 export type Settings = z.infer<typeof SettingsSchema>;
 export type BookPage = z.infer<typeof BookPageSchema>;
+export type Package = z.infer<typeof PackageSchema>;
+export type PackagesPage = z.infer<typeof PackagesPageSchema>;
+export type Accent = z.infer<typeof AccentSchema>;
 export type SiteContent = z.infer<typeof SiteContentSchema>;

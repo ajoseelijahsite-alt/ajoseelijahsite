@@ -1,4 +1,5 @@
-import type { SiteContent } from "./schema";
+import { defaultPackagesPage } from "./packages-defaults";
+import type { HomeSection, SiteContent } from "./schema";
 
 /*
  * Built-in content. The site falls back to this until something is saved
@@ -10,7 +11,7 @@ const BOOK_URL = "https://selar.com/157bz9b7w4";
 const PHONE_LINK = "tel:+2348085339900";
 
 export const defaultContent: SiteContent = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   updatedAt: "2026-12-05T00:00:00.000Z",
   updatedBy: "default",
   settings: {
@@ -28,6 +29,7 @@ export const defaultContent: SiteContent = {
     nav: [
       { label: "About", href: "/#about" },
       { label: "Services", href: "/#services" },
+      { label: "Packages", href: "/packages" },
       { label: "Book", href: "/book" },
       { label: "Process", href: "/#process" },
       { label: "Contact", href: "/#contact" },
@@ -160,6 +162,15 @@ export const defaultContent: SiteContent = {
             cta: { label: "Learn more", href: "#contact" },
           },
         ],
+      },
+      {
+        key: "packages",
+        type: "packages",
+        enabled: true,
+        anchor: "packages",
+        title: "Packages built to move you forward.",
+        intro: "Sessions, communities, live trading, business setup and the book. Tap any package to start a chat.",
+        cta: { label: "See All Packages", href: "/packages" },
       },
       {
         key: "marquee",
@@ -365,4 +376,11 @@ export const defaultContent: SiteContent = {
       secondaryCta: { label: "Speak to Elijah's Team", href: PHONE_LINK },
     },
   },
+  packages: defaultPackagesPage,
 };
+
+/** The homepage "packages" section, used when upgrading older saved content. */
+export const defaultPackagesSection = defaultContent.home.sections.find((s) => s.type === "packages") as Extract<
+  HomeSection,
+  { type: "packages" }
+>;

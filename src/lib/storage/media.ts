@@ -96,7 +96,7 @@ export async function uploadMedia(file: File): Promise<MediaItem> {
   );
 }
 
-export async function listMedia(): Promise<MediaItem[]> {
+async function listUploads(): Promise<MediaItem[]> {
   const uploads: MediaItem[] = [];
   const mode = mediaMode();
   if (mode === "s3") {
@@ -144,9 +144,18 @@ export async function listMedia(): Promise<MediaItem[]> {
       // No uploads yet.
     }
   }
-  uploads.sort((a, b) => (b.uploadedAt ?? "").localeCompare(a.uploadedAt ?? ""));
+  return uploads.sort((a, b) => (b.uploadedAt ?? "").localeCompare(a.uploadedAt ?? ""));
+}
+
+/** Uploaded images plus the built-in ones. If the upload store is unreachable, built-ins still load. */
+export async function listMedia(): Promise<{ items: MediaItem[]; warning: string | null }> {
   const shipped: MediaItem[] = builtin.map((b) => ({ ...b, uploadedAt: null, source: "builtin" as const }));
-  return [...uploads, ...shipped];
+  try {
+    return { items: [...(await listUploads()), ...shipped], warning: null };
+  } catch (error) {
+    console.error("Could not list uploaded images", error);
+    return { items: shipped, warning: "Uploaded images could not be loaded right now. Built-in images are shown; try again in a minute." };
+  }
 }
 
 export async function deleteMedia(url: string): Promise<void> {

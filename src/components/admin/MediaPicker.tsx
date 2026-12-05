@@ -9,9 +9,12 @@ import { api, useAdmin } from "./AdminProvider";
 export function useMediaLibrary() {
   const [items, setItems] = useState<MediaItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
   const reload = useCallback(async () => {
     try {
-      setItems((await api<{ items: MediaItem[] }>("/api/admin/media")).items);
+      const res = await api<{ items: MediaItem[]; warning: string | null }>("/api/admin/media");
+      setItems(res.items);
+      setWarning(res.warning);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load images.");
@@ -20,7 +23,7 @@ export function useMediaLibrary() {
   useEffect(() => {
     reload();
   }, [reload]);
-  return { items, error, reload, setItems };
+  return { items, error, warning, reload, setItems };
 }
 
 export async function uploadImage(file: File): Promise<MediaItem> {
@@ -69,20 +72,22 @@ export function UploadButton({ onUploaded, label = "Upload image" }: { onUploade
 }
 
 export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (url: string) => void }) {
-  const { items, error, setItems } = useMediaLibrary();
+  return <AnimatePresence>{open ? <PickerDialog onClose={onClose} onPick={onPick} /> : null}</AnimatePresence>;
+}
+
+/** Only mounted while open, so the media list is fetched when it is actually needed. */
+function PickerDialog({ onClose, onPick }: { onClose: () => void; onPick: (url: string) => void }) {
+  const { items, error, warning, setItems } = useMediaLibrary();
   const [query, setQuery] = useState("");
   const filtered = (items ?? []).filter((i) => i.name.toLowerCase().includes(query.toLowerCase()));
 
   useEffect(() => {
-    if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [onClose]);
 
   return (
-    <AnimatePresence>
-      {open ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -124,6 +129,7 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
             </div>
             <div className="overflow-y-auto p-4 sm:p-5">
               {error ? <p className="text-sm text-coral">{error}</p> : null}
+              {warning ? <p className="mb-4 rounded-xl bg-brand-yellow/15 px-3 py-2 text-sm text-charcoal">{warning}</p> : null}
               {!items && !error ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {Array.from({ length: 8 }, (_, i) => (
@@ -149,7 +155,5 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
             </div>
           </motion.div>
         </motion.div>
-      ) : null}
-    </AnimatePresence>
   );
 }

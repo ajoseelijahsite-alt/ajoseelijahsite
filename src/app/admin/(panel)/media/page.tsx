@@ -11,7 +11,7 @@ function formatSize(bytes: number) {
 }
 
 export default function MediaPage() {
-  const { items, error, setItems } = useMediaLibrary();
+  const { items, error, warning, setItems } = useMediaLibrary();
   const { toast, media } = useAdmin();
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -39,6 +39,7 @@ export default function MediaPage() {
         </p>
       ) : null}
       {error ? <p className="text-coral">{error}</p> : null}
+      {warning ? <p className="mb-6 rounded-2xl border border-brand-yellow/50 bg-brand-yellow/10 p-4 text-sm">{warning}</p> : null}
       {!items && !error ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (

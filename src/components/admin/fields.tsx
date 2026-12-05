@@ -311,6 +311,18 @@ function FieldRow({ field, value, onChange }: { field: Field; value: unknown; on
           <Toggle value={Boolean(value)} onChange={onChange} label={field.label} />
         </div>
       );
+    case "select":
+      return (
+        <FieldShell label={field.label} help={field.help} htmlFor={id}>
+          <select id={id} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} className={inputClass}>
+            {field.options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </FieldShell>
+      );
     case "icon":
       return (
         <FieldShell label={field.label}>

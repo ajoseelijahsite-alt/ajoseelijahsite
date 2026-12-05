@@ -4,7 +4,7 @@ import { deleteMedia, listMedia, MAX_UPLOAD_BYTES, uploadMedia } from "@/lib/sto
 
 export const GET = handle(async (req: Request) => {
   await requireAdmin(req);
-  return json({ items: await listMedia() });
+  return json(await listMedia());
 });
 
 export const POST = handle(async (req: Request) => {

@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/book-sales.html", destination: "/book", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
+      { source: "/money", destination: "/packages", permanent: false },
+      { source: "/offers", destination: "/packages", permanent: false },
     ];
   },
 };

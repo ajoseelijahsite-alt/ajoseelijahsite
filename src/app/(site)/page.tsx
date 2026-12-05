@@ -17,7 +17,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <SectionRenderer sections={content.home.sections} settings={settings} />
+      <SectionRenderer sections={content.home.sections} settings={settings} packages={content.packages.items} />
     </>
   );
 }

@@ -13,6 +13,7 @@ export type Field =
   | { kind: "imageUrl"; key: string; label: string; help?: string }
   | { kind: "link"; key: string; label: string; help?: string }
   | { kind: "toggle"; key: string; label: string; help?: string }
+  | { kind: "select"; key: string; label: string; help?: string; options: { value: string; label: string }[] }
   | { kind: "icon"; key: string; label: string }
   | { kind: "stringList"; key: string; label: string; help?: string; itemLabel: string; multiline?: boolean }
   | {
@@ -208,6 +209,24 @@ export const SECTION_CONFIG: Record<HomeSectionType, SectionConfig> = {
       anchor,
     ],
     create: () => ({ type: "services", enabled: true, anchor: "", title: "Services", intro: "", items: [] }),
+  },
+  packages: {
+    label: "Packages",
+    description: "A row of package cards linking to the packages page. Edit the packages themselves in Admin > Packages.",
+    fields: [
+      { kind: "text", key: "title", label: "Heading" },
+      { kind: "textarea", key: "intro", label: "Intro", rows: 2 },
+      link("cta", "Button"),
+      anchor,
+    ],
+    create: () => ({
+      type: "packages",
+      enabled: true,
+      anchor: "packages",
+      title: "Packages",
+      intro: "",
+      cta: { label: "See All Packages", href: "/packages" },
+    }),
   },
   marquee: {
     label: "Moving words",
@@ -611,6 +630,233 @@ export const BOOK_FIELDS: { title: string; description: string; fields: Field[] 
           { kind: "textarea", key: "text", label: "Text", rows: 2 },
           link("primaryCta", "Main button"),
           link("secondaryCta", "Second button"),
+        ],
+      },
+    ],
+  },
+  {
+    title: "Search and sharing",
+    description: "Title and description for Google and social sharing.",
+    fields: [
+      {
+        kind: "group",
+        key: "seo",
+        label: "SEO",
+        fields: [
+          { kind: "text", key: "title", label: "Page title" },
+          { kind: "textarea", key: "description", label: "Description", rows: 3 },
+        ],
+      },
+    ],
+  },
+];
+
+const ACCENT_OPTIONS = [
+  { value: "spectrum", label: "Full brand spectrum" },
+  { value: "red", label: "Red to yellow" },
+  { value: "blue", label: "Blue to green" },
+  { value: "green", label: "Green to blue" },
+  { value: "yellow", label: "Yellow to red" },
+];
+
+export const PACKAGE_FIELDS: { title: string; description: string; fields: Field[] }[] = [
+  {
+    title: "Tile",
+    description: "What visitors see on the packages page.",
+    fields: [
+      { kind: "text", key: "title", label: "Name" },
+      { kind: "textarea", key: "subtitle", label: "One-line description", rows: 2 },
+      { kind: "text", key: "badge", label: "Badge", help: "Short label on the tile, e.g. Free to join." },
+      { kind: "text", key: "code", label: "Big letters", help: "Two or three letters drawn large, e.g. MMM." },
+      { kind: "icon", key: "icon", label: "Icon" },
+      { kind: "select", key: "accent", label: "Colour", options: ACCENT_OPTIONS },
+      image("image", "Photo or product image", "Leave empty to show the icon instead."),
+      {
+        kind: "select",
+        key: "imageStyle",
+        label: "Image style",
+        options: [
+          { value: "photo", label: "Photo in a frame (portraits)" },
+          { value: "product", label: "Floating product (book covers, cut-outs)" },
+        ],
+      },
+      { kind: "text", key: "price", label: "Price", help: "e.g. $30, $9.97 or Free. Leave empty to hide the price sticker." },
+      { kind: "text", key: "oldPrice", label: "Old price (crossed out)", help: "Optional, e.g. $150." },
+      { kind: "text", key: "priceNote", label: "Price note", help: "e.g. 45-minute 1-on-1 session or to join." },
+      { kind: "stringList", key: "highlights", label: "Highlights", itemLabel: "Highlight", help: "The tile shows the first three; the full list is on the package page." },
+      { kind: "stringList", key: "chips", label: "Tags", itemLabel: "Tag" },
+      { kind: "textarea", key: "summary", label: "Write-up under the tile", rows: 3, help: "Shown under the tile with the phone number and email." },
+    ],
+  },
+  {
+    title: "Button",
+    description: "Where tapping the package takes people.",
+    fields: [
+      {
+        kind: "group",
+        key: "cta",
+        label: "Main button",
+        fields: [
+          { kind: "text", key: "label", label: "Button text" },
+          {
+            kind: "select",
+            key: "kind",
+            label: "Opens",
+            options: [
+              { value: "whatsapp", label: "A WhatsApp chat with the business line" },
+              { value: "link", label: "A link (e.g. the Selar checkout)" },
+            ],
+          },
+          {
+            kind: "textarea",
+            key: "message",
+            label: "Pre-filled WhatsApp message",
+            rows: 2,
+            help: "Ending with \"My name is \" lets people type their name straight after it.",
+          },
+          { kind: "text", key: "href", label: "Link address", help: "Only used when the button opens a link.", mono: true },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Package page",
+    description: "A full landing page for this package, useful for ads.",
+    fields: [
+      { kind: "toggle", key: "detailPage", label: "Give this package its own page" },
+      { kind: "text", key: "slug", label: "Page address", help: "Lowercase words joined by hyphens. The page lives at /packages/<this>.", mono: true },
+      { kind: "textarea", key: "audience", label: "Who it is for", rows: 2 },
+      { kind: "text", key: "tiersTitle", label: "Pricing heading" },
+      {
+        kind: "list",
+        key: "tiers",
+        label: "Pricing options",
+        itemLabel: "Option",
+        titleKey: "label",
+        help: "Optional. For example, pay within 24 hours for a lower price.",
+        fields: [
+          { kind: "text", key: "label", label: "Label" },
+          { kind: "text", key: "price", label: "Price" },
+          { kind: "text", key: "note", label: "Short note" },
+          { kind: "toggle", key: "highlight", label: "Highlight this option" },
+          { kind: "stringList", key: "perks", label: "What is included", itemLabel: "Item" },
+        ],
+        newItem: () => ({ label: "New option", price: "", note: "", highlight: false, perks: [] }),
+      },
+      { kind: "textarea", key: "tiersNote", label: "Note under the pricing", rows: 2 },
+      {
+        kind: "list",
+        key: "faqs",
+        label: "Questions and answers",
+        itemLabel: "Question",
+        titleKey: "question",
+        fields: [
+          { kind: "text", key: "question", label: "Question" },
+          { kind: "textarea", key: "answer", label: "Answer", rows: 3 },
+        ],
+        newItem: () => ({ question: "New question", answer: "" }),
+      },
+      { kind: "textarea", key: "disclaimer", label: "Disclaimer", rows: 2, help: "Optional small print, e.g. a risk warning." },
+      { kind: "toggle", key: "showUpsells", label: "Show the add-ons and masterclass packages on this page" },
+      link("moreLink", "Read-more link (when there is no package page)", "Optional. For example the book tile links to /book."),
+    ],
+  },
+];
+
+export const PACKAGES_PAGE_FIELDS: { title: string; description: string; fields: Field[] }[] = [
+  {
+    title: "Page intro",
+    description: "The top of /packages.",
+    fields: [
+      {
+        kind: "group",
+        key: "hero",
+        label: "Intro",
+        fields: [
+          { kind: "text", key: "eyebrow", label: "Small label" },
+          { kind: "text", key: "title", label: "Heading" },
+          { kind: "textarea", key: "intro", label: "Intro", rows: 2 },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Add-ons",
+    description: "Done-for-you extras shown on the packages page and on packages that have upsells switched on.",
+    fields: [
+      {
+        kind: "group",
+        key: "addOns",
+        label: "Add-ons",
+        fields: [
+          { kind: "toggle", key: "enabled", label: "Show add-ons" },
+          { kind: "text", key: "title", label: "Heading" },
+          { kind: "textarea", key: "intro", label: "Intro", rows: 3 },
+          { kind: "text", key: "ctaLabel", label: "Button text" },
+          { kind: "textarea", key: "message", label: "WhatsApp message", rows: 2, help: "{title} is replaced with the add-on name." },
+          {
+            kind: "list",
+            key: "items",
+            label: "Add-ons",
+            itemLabel: "Add-on",
+            titleKey: "title",
+            fields: [
+              { kind: "text", key: "title", label: "Name" },
+              { kind: "icon", key: "icon", label: "Icon" },
+              { kind: "textarea", key: "description", label: "What it includes", rows: 2 },
+              { kind: "text", key: "audience", label: "Who it is for" },
+            ],
+            newItem: () => ({ title: "New add-on", icon: "sparkle", description: "", audience: "" }),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Masterclass",
+    description: "Higher-ticket packages shown as pricing cards.",
+    fields: [
+      {
+        kind: "group",
+        key: "masterclass",
+        label: "Masterclass",
+        fields: [
+          { kind: "toggle", key: "enabled", label: "Show masterclass packages" },
+          { kind: "text", key: "title", label: "Heading" },
+          { kind: "textarea", key: "intro", label: "Intro", rows: 2 },
+          { kind: "text", key: "ctaLabel", label: "Button text" },
+          { kind: "textarea", key: "message", label: "WhatsApp message", rows: 2, help: "{name}, {price} and {level} are filled in for each package." },
+          {
+            kind: "list",
+            key: "tiers",
+            label: "Packages",
+            itemLabel: "Package",
+            titleKey: "name",
+            fields: [
+              { kind: "text", key: "level", label: "Level label", help: "e.g. Level 1" },
+              { kind: "text", key: "name", label: "Name" },
+              { kind: "text", key: "price", label: "Price" },
+              { kind: "text", key: "duration", label: "Format", help: "e.g. 2-day group class" },
+              { kind: "toggle", key: "highlight", label: "Highlight this package" },
+              { kind: "stringList", key: "features", label: "What is included", itemLabel: "Item" },
+            ],
+            newItem: () => ({ level: "", name: "New package", price: "", duration: "", highlight: false, features: [] }),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Closing panel",
+    description: "The gradient panel at the bottom of /packages.",
+    fields: [
+      {
+        kind: "group",
+        key: "closing",
+        label: "Closing",
+        fields: [
+          { kind: "text", key: "title", label: "Heading" },
+          { kind: "textarea", key: "text", label: "Text", rows: 2 },
         ],
       },
     ],

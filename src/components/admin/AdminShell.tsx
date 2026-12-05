@@ -8,6 +8,7 @@ import {
   GearSix,
   House,
   ImagesSquare,
+  Package as PackageIcon,
   List,
   SignOut,
   SquaresFour,
@@ -25,6 +26,7 @@ import { api, useAdmin } from "./AdminProvider";
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: SquaresFour },
   { href: "/admin/home", label: "Homepage", icon: House },
+  { href: "/admin/packages", label: "Packages", icon: PackageIcon },
   { href: "/admin/book", label: "Book page", icon: BookOpenText },
   { href: "/admin/settings", label: "Site settings", icon: GearSix },
   { href: "/admin/media", label: "Media library", icon: ImagesSquare },
