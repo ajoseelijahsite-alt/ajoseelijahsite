@@ -10,8 +10,80 @@ import type { HomeSection, SiteContent } from "./schema";
 const BOOK_URL = "https://selar.com/157bz9b7w4";
 const PHONE_LINK = "tel:+2348085339900";
 
+/** From Elijah's 2025 portfolio. */
+export const ABOUT_HIGHLIGHTS = [
+  {
+    title: "Global market entry",
+    text: "Built and executed feasibility, branding and market-entry strategies for firms from China, Dubai, Turkey, Italy, the UK, Mauritius, Uganda and many other African countries.",
+  },
+  {
+    title: "1,000+ traders trained",
+    text: "Developed institutional-level forex training for over 1,000 traders across multiple countries.",
+  },
+  {
+    title: "Billionaires Conference",
+    text: "Featured at the Billionaires Conference, advised on multi-billion-naira investment deals and collaborated with global financial partners and brokers.",
+  },
+  {
+    title: "Media and speaking",
+    text: "Featured on podcasts, blogs, radio and TV, and a speaker at business, education and leadership conferences.",
+  },
+];
+
+/** Real messages from training participants (portfolio screenshots), lightly tidied for spelling. */
+export const TESTIMONIALS = [
+  {
+    quote:
+      "I started Forex trading lessons as a beginner and my first class exceeded my expectations. I understood what my coach taught me better than I thought I would. What stood out most was not just the content but the coach himself. He created a relaxed, friendly learning environment, knew exactly where to start without bombarding me with too much information, and every point was something a beginner like me could relate to. You made what seemed like a mountain an open door. Thank you sir, I'm grateful.",
+    name: "Glory",
+    role: "Forex student",
+    photo: "",
+  },
+  {
+    quote:
+      "It's one thing to be hungry for the right knowledge and another thing to find the right person to give you the knowledge you are seeking. At one point I wanted to feel discouraged, because so many free teachings never give you the full details unless you pay a lot of money. It's a great privilege to be part of this training. Even though it came free, you still gave us what was needed.",
+    name: "Oluwakemi",
+    role: "Training participant",
+    photo: "",
+  },
+  {
+    quote:
+      "Honestly, I am overwhelmed with excitement. The Bible says better is the end of a thing than the beginning. When I started I was so happy joining the group, then I got to a point where I felt discouraged and wondered if I would be able to stay to the end. God was so kind, and I finished the journey with evidence. I want to appreciate Ajose Elijah for being a blessing to me. You have touched a soul. Thank you, sir.",
+    name: "Veragold",
+    role: "Training participant",
+    photo: "",
+  },
+  {
+    quote:
+      "‘Happy’ is an understatement. I'm so excited about the certificate I got. I wasn't even expecting it, but you deemed it fit to issue me one. I really can't express what I'm feeling, but God bless you. You too shall not lack the good things of life. Thank you so much.",
+    name: "Adedoyin",
+    role: "Training participant",
+    photo: "",
+  },
+  {
+    quote:
+      "We did not just receive the knowledge, but proof of it too. And the certificate design is very nice and profound. Thanks so much for this opportunity, sir.",
+    name: "Israel",
+    role: "Training participant",
+    photo: "",
+  },
+  {
+    quote: "This program was educative and practical. Thanks, Ajose Elijah, for these insightful sessions. You are appreciated, sir.",
+    name: "Abdulwahab",
+    role: "Training participant",
+    photo: "",
+  },
+  {
+    quote:
+      "I am exceedingly overjoyed to receive this great honor. I want to give my sincere thanks to Mr Ajose Elijah for the great privilege. This certificate is an enormous honor for me. Thank you so much, sir.",
+    name: "Seyi",
+    role: "Training participant",
+    photo: "",
+  },
+];
+
 export const defaultContent: SiteContent = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   updatedAt: "2026-12-05T00:00:00.000Z",
   updatedBy: "default",
   settings: {
@@ -25,7 +97,7 @@ export const defaultContent: SiteContent = {
       email: "theajoseelijah@gmail.com",
       location: "Lagos, Nigeria",
     },
-    socials: [],
+    socials: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/elijahajose" }],
     nav: [
       { label: "About", href: "/#about" },
       { label: "Services", href: "/#services" },
@@ -70,7 +142,7 @@ export const defaultContent: SiteContent = {
         enabled: true,
         anchor: "",
         items: [
-          { value: "10+", label: "Years of consulting and strategy experience" },
+          { value: "15+", label: "Years of consulting and strategy experience" },
           { value: "15,000+", label: "Individuals mentored and trained" },
           { value: "4", label: "Regions served: Africa, Europe, the UK and the Middle East" },
         ],
@@ -91,8 +163,8 @@ export const defaultContent: SiteContent = {
         anchor: "about",
         title: "Architect of strategic wealth and scalable influence.",
         paragraphs: [
-          "Founder of The Ajose Elijah Company (TAEC) and CEO of Mibitriz Global Multibiz (MGM), Elijah is known for translating complex ideas into structured and profitable systems. His turning point came when he realized ambition without financial intelligence limits growth. Since then, his work has been built on mastering the language of money, the psychology of scaling, and strategic value positioning.",
-          "He has advised startups, coached leaders, and supported organizations across Africa, the UK, Europe, and the Middle East with market-entry strategy, operational structure, brand authority, and disciplined execution.",
+          "Elijah Ajose is a strategic business consultant, executive coach and financial market analyst with over 15 years of experience helping leaders, brands and organizations achieve clarity, scalability and profitability. As founder of The Ajose Elijah Company (TAEC) and CEO of Mibitriz Global Multibiz (MGM), he works where vision meets execution, using systems, AI, strategy and financial intelligence to drive real results across Africa and around the world.",
+          "His turning point came when he realized that ambition without financial intelligence limits growth. Since then he has advised startups, coached leaders and supported organizations across Africa, the UK, Europe and the Middle East with market-entry strategy, operational structure, brand authority and disciplined execution.",
         ],
         principlesTitle: "The philosophy",
         principles: [
@@ -101,6 +173,8 @@ export const defaultContent: SiteContent = {
           "Create systems before scaling",
           "Develop discipline before expecting results",
         ],
+        highlightsTitle: "Career highlights and global impact",
+        highlights: ABOUT_HIGHLIGHTS,
         image: { src: "/images/elijah-award-full.png", alt: "Elijah Ajose at an awards event" },
         secondaryImage: { src: "/images/elijah-award-trophy.png", alt: "Inspirational Thought Leader Award" },
         caption: "Wealth is engineered with structure.",
@@ -237,21 +311,9 @@ export const defaultContent: SiteContent = {
         type: "testimonials",
         enabled: true,
         anchor: "testimonials",
-        title: "Results, recognition, and measurable transformation.",
-        items: [
-          {
-            quote:
-              "Elijah turned our scattered operations into a structured growth engine. In one quarter, our team alignment, pricing confidence, and revenue quality improved significantly.",
-            name: "Founder",
-            role: "Consumer brand",
-          },
-          {
-            quote:
-              "His process is practical and measurable. We went from random marketing to a clear position and a system that converts consistently.",
-            name: "CEO",
-            role: "Service company",
-          },
-        ],
+        title: "Real people. Real transformation.",
+        intro: "Messages from people Elijah has trained and mentored, shared in their own words.",
+        items: TESTIMONIALS,
         image: { src: "/images/elijah-seated.png", alt: "Elijah Ajose seated portrait" },
         caption: "Award-winning consultant and executive coaching advisor",
       },

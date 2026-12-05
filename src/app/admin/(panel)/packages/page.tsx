@@ -99,7 +99,7 @@ export default function PackagesAdmin() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image.src} alt="" className="size-11 shrink-0 rounded-xl bg-zinc-100 object-cover object-top" />
                 ) : (
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft font-mono text-xs font-bold">{p.code}</span>
+                  <span className="grid h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-brand-soft px-1.5 font-mono text-[11px] font-bold">{p.code}</span>
                 )}
                 <Link href={`/admin/packages/${encodeURIComponent(p.id)}`} className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-semibold text-charcoal">

@@ -53,6 +53,12 @@ export const AboutSection = z.object({
   paragraphs: z.array(z.string().max(1200)).max(6),
   principlesTitle: z.string().max(120),
   principles: z.array(z.string().max(160)).max(8),
+  // Added in schema v3; defaults keep older saved content valid.
+  highlightsTitle: z.string().max(120).default("Career highlights"),
+  highlights: z
+    .array(z.object({ title: z.string().max(80), text: z.string().max(400) }))
+    .max(8)
+    .default([]),
   image: ImageSchema,
   secondaryImage: ImageSchema,
   caption: z.string().max(160),
@@ -126,9 +132,17 @@ export const TestimonialsSection = z.object({
   ...base,
   type: z.literal("testimonials"),
   title: z.string().max(200),
+  intro: z.string().max(300).default(""),
   items: z
-    .array(z.object({ quote: z.string().max(600), name: z.string().max(80), role: z.string().max(120) }))
-    .max(12),
+    .array(
+      z.object({
+        quote: z.string().max(700),
+        name: z.string().max(80),
+        role: z.string().max(120),
+        photo: z.string().max(1000).default(""),
+      }),
+    )
+    .max(16),
   image: ImageSchema,
   caption: z.string().max(160),
 });
@@ -262,7 +276,7 @@ export const PackageSchema = z.object({
     .max(60)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only (e.g. make-more-money)."),
   enabled: z.boolean(),
-  code: z.string().max(6),
+  code: z.string().max(10),
   icon: z.string().max(40),
   accent: AccentSchema,
   badge: z.string().max(60),
@@ -352,11 +366,15 @@ export const PackagesPageSchema = z.object({
       )
       .max(4),
   }),
+  // Reuses the homepage testimonials so there is one list to keep up to date.
+  testimonials: z
+    .object({ enabled: z.boolean(), title: z.string().max(160), intro: z.string().max(300) })
+    .default({ enabled: true, title: "In their own words", intro: "Messages from people who have trained with Elijah." }),
   closing: z.object({ title: z.string().max(160), text: z.string().max(400) }),
 });
 
 export const SiteContentSchema = z.object({
-  schemaVersion: z.literal(2),
+  schemaVersion: z.literal(3),
   updatedAt: z.string(),
   updatedBy: z.string(),
   settings: SettingsSchema,
@@ -370,6 +388,7 @@ export type ImageRef = z.infer<typeof ImageSchema>;
 export type HomeSection = z.infer<typeof HomeSectionSchema>;
 export type HomeSectionType = HomeSection["type"];
 export type SectionOf<T extends HomeSectionType> = Extract<HomeSection, { type: T }>;
+export type Testimonial = SectionOf<"testimonials">["items"][number];
 export type Settings = z.infer<typeof SettingsSchema>;
 export type BookPage = z.infer<typeof BookPageSchema>;
 export type Package = z.infer<typeof PackageSchema>;

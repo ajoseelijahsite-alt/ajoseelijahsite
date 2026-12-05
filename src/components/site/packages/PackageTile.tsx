@@ -7,7 +7,7 @@ import Link from "next/link";
 import { EASE, trackPointer } from "@/components/motion/primitives";
 import { BrandIcon } from "@/components/ui/icons";
 import type { Package, Settings } from "@/lib/content/schema";
-import { ACCENT_GRADIENT, ACCENT_SOLID, Chip, ContactLine, CtaButton, detailHref, packageHref, PriceSticker, track } from "./shared";
+import { ACCENT_GRADIENT, ACCENT_SOLID, Chip, codeStyle, ContactLine, CtaButton, detailHref, packageHref, PriceSticker, track } from "./shared";
 
 /** The coloured "flyer" panel at the top of a tile. Tapping it opens the chat, like the flyers. */
 function Visual({ pkg, href, featured }: { pkg: Package; href: string; featured: boolean }) {
@@ -30,7 +30,8 @@ function Visual({ pkg, href, featured }: { pkg: Package; href: string; featured:
       />
       <span
         aria-hidden
-        className="type-display text-outline absolute -bottom-[0.16em] left-5 text-[clamp(6rem,14vw,10rem)] leading-none text-white/80 transition-transform duration-700 ease-[var(--ease-expo)] group-hover/visual:-translate-y-2 sm:left-7"
+        style={codeStyle(pkg.code, "clamp(6rem,14vw,10rem)")}
+        className="type-display text-outline absolute -bottom-[0.16em] left-5 leading-none text-white/80 transition-transform duration-700 ease-[var(--ease-expo)] group-hover/visual:-translate-y-2 sm:left-7"
       >
         {pkg.code}
       </span>

@@ -2,6 +2,7 @@ import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { Parallax, Reveal, SplitLines, Tilt } from "@/components/motion/primitives";
 import type { SectionOf } from "@/lib/content/schema";
+import { AboutHighlights } from "./AboutHighlights";
 
 export function About({ section }: { section: SectionOf<"about"> }) {
   return (
@@ -61,6 +62,7 @@ export function About({ section }: { section: SectionOf<"about"> }) {
           ) : null}
         </div>
       </div>
+      <AboutHighlights title={section.highlightsTitle} items={section.highlights} />
     </section>
   );
 }

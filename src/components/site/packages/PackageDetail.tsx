@@ -7,11 +7,22 @@ import Link from "next/link";
 import { useState } from "react";
 import { EASE, Reveal, SplitLines, Tilt, trackPointer } from "@/components/motion/primitives";
 import { telLink } from "@/components/ui/SmartLink";
-import type { Package, PackagesPage, Settings } from "@/lib/content/schema";
-import { ACCENT_GRADIENT, ACCENT_SOLID, Chip, ContactLine, CtaButton, packageHref, PriceSticker } from "./shared";
+import { TestimonialsStrip } from "@/components/site/testimonials/TestimonialsStrip";
+import type { Package, PackagesPage, Settings, Testimonial } from "@/lib/content/schema";
+import { ACCENT_GRADIENT, ACCENT_SOLID, Chip, codeStyle, ContactLine, CtaButton, packageHref, PriceSticker } from "./shared";
 import { AddOns, Masterclass } from "./Upsells";
 
-export function PackageDetail({ pkg, page, contact }: { pkg: Package; page: PackagesPage; contact: Settings["contact"] }) {
+export function PackageDetail({
+  pkg,
+  page,
+  contact,
+  testimonials,
+}: {
+  pkg: Package;
+  page: PackagesPage;
+  contact: Settings["contact"];
+  testimonials: Testimonial[];
+}) {
   const reduce = useReducedMotion();
   const href = packageHref(pkg, contact);
   const whatsapp = pkg.cta.kind === "whatsapp";
@@ -77,7 +88,7 @@ export function PackageDetail({ pkg, page, contact }: { pkg: Package; page: Pack
                 className="pointer-events-none absolute inset-0 -z-10"
                 style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(255,255,255,0.25), transparent 60%)" }}
               />
-              <span aria-hidden className="type-display text-outline absolute -bottom-[0.16em] left-6 text-[clamp(7rem,14vw,12rem)] leading-none text-white/80">
+              <span aria-hidden style={codeStyle(pkg.code, "clamp(7rem,14vw,12rem)")} className="type-display text-outline absolute -bottom-[0.16em] left-6 leading-none text-white/80">
                 {pkg.code}
               </span>
               <div className="relative aspect-[4/5] sm:aspect-[5/5]">
@@ -173,6 +184,8 @@ export function PackageDetail({ pkg, page, contact }: { pkg: Package; page: Pack
           </div>
         </section>
       ) : null}
+
+      {page.testimonials.enabled ? <TestimonialsStrip title={page.testimonials.title} intro={page.testimonials.intro} items={testimonials} /> : null}
 
       {pkg.faqs.length ? <Faqs faqs={pkg.faqs} /> : null}
 

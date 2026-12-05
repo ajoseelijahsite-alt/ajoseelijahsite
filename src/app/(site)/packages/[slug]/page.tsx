@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/site/packages/PackageDetail";
-import { getContent } from "@/lib/content/store";
+import { getContent, testimonialItems } from "@/lib/content/store";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -32,5 +32,12 @@ export default async function PackageRoute({ params }: Params) {
   const { slug } = await params;
   const { content, pkg } = await findPackage(slug);
   if (!pkg) notFound();
-  return <PackageDetail pkg={pkg} page={content.packages} contact={content.settings.contact} />;
+  return (
+    <PackageDetail
+      pkg={pkg}
+      page={content.packages}
+      contact={content.settings.contact}
+      testimonials={testimonialItems(content.home.sections)}
+    />
+  );
 }

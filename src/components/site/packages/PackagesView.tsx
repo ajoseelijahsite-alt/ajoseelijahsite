@@ -4,12 +4,13 @@ import { EnvelopeSimple, Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE, SplitLines, trackPointer } from "@/components/motion/primitives";
 import { telLink, whatsappLink } from "@/components/ui/SmartLink";
-import type { PackagesPage, Settings } from "@/lib/content/schema";
+import { TestimonialsStrip } from "@/components/site/testimonials/TestimonialsStrip";
+import type { PackagesPage, Settings, Testimonial } from "@/lib/content/schema";
 import { PackageTile } from "./PackageTile";
 import { CtaButton } from "./shared";
 import { AddOns, Masterclass } from "./Upsells";
 
-export function PackagesView({ page, contact }: { page: PackagesPage; contact: Settings["contact"] }) {
+export function PackagesView({ page, contact, testimonials }: { page: PackagesPage; contact: Settings["contact"]; testimonials: Testimonial[] }) {
   const reduce = useReducedMotion();
   const items = page.items.filter((p) => p.enabled);
   const generalChat = whatsappLink(contact.whatsapp, "Hello, I'd like to know which package is right for me. My name is ");
@@ -60,6 +61,8 @@ export function PackagesView({ page, contact }: { page: PackagesPage; contact: S
           ))}
         </div>
       </section>
+
+      {page.testimonials.enabled ? <TestimonialsStrip title={page.testimonials.title} intro={page.testimonials.intro} items={testimonials} /> : null}
 
       <AddOns addOns={page.addOns} contact={contact} />
       <Masterclass masterclass={page.masterclass} contact={contact} />

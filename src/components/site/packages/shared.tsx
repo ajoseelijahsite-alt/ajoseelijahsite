@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, EnvelopeSimple, Phone, WhatsappLogo } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Magnetic } from "@/components/motion/primitives";
 import { telLink, whatsappLink } from "@/components/ui/SmartLink";
 import type { Accent, Package, Settings } from "@/lib/content/schema";
@@ -22,6 +22,18 @@ export const ACCENT_SOLID: Record<Accent, string> = {
   yellow: "#c98f00",
   green: "#01AA75",
 };
+
+/**
+ * Sizes the big outlined package code so longer codes (e.g. MMMoney) take
+ * about the same width as a few capitals, and keeps the casing as typed.
+ * `budget` is the width allowed, measured in capital letters.
+ */
+export function codeStyle(code: string, size: string, budget = 4): CSSProperties {
+  let units = 0;
+  for (const ch of code) units += /[A-Z0-9]/.test(ch) ? (/[I1]/.test(ch) ? 0.5 : 1) : /[ijl]/.test(ch) ? 0.4 : 0.8;
+  const scale = Math.min(1, budget / Math.max(units, 1));
+  return { fontSize: scale === 1 ? size : `calc(${size} * ${scale.toFixed(3)})`, textTransform: "none" };
+}
 
 /** Fires a Meta Pixel event when the pixel is installed (Admin > Settings). */
 export function track(event: string, params?: Record<string, unknown>) {

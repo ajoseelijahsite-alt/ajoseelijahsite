@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PackagesView } from "@/components/site/packages/PackagesView";
-import { getContent } from "@/lib/content/store";
+import { getContent, testimonialItems } from "@/lib/content/store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { packages } = await getContent();
@@ -12,6 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PackagesPageRoute() {
-  const { packages, settings } = await getContent();
-  return <PackagesView page={packages} contact={settings.contact} />;
+  const { packages, settings, home } = await getContent();
+  return <PackagesView page={packages} contact={settings.contact} testimonials={testimonialItems(home.sections)} />;
 }

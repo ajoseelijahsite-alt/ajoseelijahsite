@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { EASE, SplitLines } from "@/components/motion/primitives";
-import { ACCENT_GRADIENT } from "@/components/site/packages/shared";
+import { ACCENT_GRADIENT, codeStyle } from "@/components/site/packages/shared";
 import { Button } from "@/components/ui/Button";
 import type { Package, SectionOf } from "@/lib/content/schema";
 
@@ -31,7 +31,7 @@ export function PackagesTeaser({ section, packages }: { section: SectionOf<"pack
           </div>
         ) : null}
       </div>
-      <div className="no-scrollbar mx-auto max-w-content snap-x snap-mandatory overflow-x-auto px-5 sm:px-8" data-lenis-prevent-wheel>
+      <div className="no-scrollbar mx-auto max-w-content snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 sm:scroll-px-8 sm:px-8" data-lenis-prevent-wheel>
         <ul className="flex gap-4 pb-4 lg:grid lg:grid-cols-5">
           {items.map((pkg, i) => (
             <motion.li
@@ -56,7 +56,7 @@ export function PackagesTeaser({ section, packages }: { section: SectionOf<"pack
                       </div>
                     )
                   ) : null}
-                  <span aria-hidden className="type-display text-outline absolute -bottom-[0.14em] left-4 text-[6.5rem] leading-none text-white/85">
+                  <span aria-hidden style={codeStyle(pkg.code, "6.5rem", 3)} className="type-display text-outline absolute -bottom-[0.14em] left-4 leading-none text-white/85">
                     {pkg.code}
                   </span>
                   {pkg.price ? (
