@@ -11,8 +11,10 @@ export function Hero({ section }: { section: SectionOf<"hero"> }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  // The photo layer is 12% taller than its frame (6% spare above and below),
+  // so drifting it down by 5% of its height never exposes an edge.
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "5%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0.2]);
 
@@ -77,7 +79,7 @@ export function Hero({ section }: { section: SectionOf<"hero"> }) {
               transition={{ duration: 1.4, delay: 0.25, ease: EASE }}
               className="absolute inset-3 overflow-hidden rounded-[1.6rem] border border-white/25 bg-white/10 sm:inset-4 lg:left-0 lg:top-4"
             >
-              <motion.div style={reduce ? undefined : { y: imageY, scale: imageScale }} className="absolute inset-0">
+              <motion.div style={reduce ? undefined : { y: imageY, scale: imageScale }} className="absolute inset-x-0 -top-[6%] h-[112%]">
                 <Image
                   src={section.image.src}
                   alt={section.image.alt}
@@ -85,7 +87,7 @@ export function Hero({ section }: { section: SectionOf<"hero"> }) {
                   preload
                   quality={85}
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-[50%_18%]"
+                  className="object-cover object-top"
                 />
               </motion.div>
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent" />
