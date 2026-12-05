@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Brand tokens carried over unchanged from the original site. */
+@theme {
+  --color-blush: #ffffff;
+  --color-rose-mist: #ffe8e6;
+  --color-coral: #ff2418;
+  --color-coral-deep: #e01a0f;
+  --color-brand-blue: #0084cb;
+  --color-brand-red: #e91d35;
+  --color-brand-yellow: #ffc700;
+  --color-brand-green: #01aa75;
+  --color-charcoal: #1b1a1a;
+  --color-slate-warm: #585151;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 8px 30px rgba(18, 15, 15, 0.08);
+  --shadow-lift: 0 24px 60px -18px rgba(27, 26, 26, 0.22);
+  --shadow-glow: 0 12px 42px rgba(255, 36, 24, 0.24);
+  --shadow-spectrum: 0 22px 70px rgba(0, 132, 203, 0.28);
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.4rem;
+  --container-content: 1280px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility bg-brand-spectrum {
+  background-image: linear-gradient(120deg, #0084cb 0%, #e91d35 38%, #ffc700 68%, #01aa75 100%);
+}
+
+@utility bg-brand-soft {
+  background-image: linear-gradient(
+    130deg,
+    rgba(0, 132, 203, 0.14) 0%,
+    rgba(233, 29, 53, 0.13) 38%,
+    rgba(255, 199, 0, 0.12) 68%,
+    rgba(1, 170, 117, 0.13) 100%
+  );
+}
+
+@utility bg-hero-glow {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 36, 24, 0.24), rgba(255, 255, 255, 0) 45%),
+    radial-gradient(circle at 75% 10%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 35%);
+}
+
+@utility text-spectrum {
+  background-image: linear-gradient(100deg, #0084cb 0%, #e91d35 38%, #ffc700 68%, #01aa75 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Condensed display face for the big kinetic headlines. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+/* Stroke takes the element's text colour; only the fill is cleared. */
+@utility text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Topographic contour texture used as a mask, so it takes any colour or gradient. */
+@utility contours {
+  -webkit-mask-image: url("/patterns/contours.svg");
+  mask-image: url("/patterns/contours.svg");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@keyframes contour-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-3%, -2%, 0) scale(1.12);
+  }
+}
+.animate-contour-drift {
+  animation: contour-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+.animate-sheen {
+  animation: sheen 6.5s var(--ease-expo) infinite;
+}
+
+@keyframes spectrum-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+.animate-spectrum {
+  background-size: 200% 200%;
+  animation: spectrum-pan 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
